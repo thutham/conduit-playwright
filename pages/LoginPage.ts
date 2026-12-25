@@ -24,7 +24,4 @@ export class LoginPage extends BasePage {
     await this.passwordField.fill(password);
     await this.signinBtn.click();
   }
-  async accountMenu(username: string): Promise<Locator> {
-    return this.page.getByRole("link", { name: username });
-  }
 }
