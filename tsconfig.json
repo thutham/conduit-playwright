@@ -7,5 +7,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["**/*.ts", "test-data/test-data"]
+  "include": ["**/*.ts"]
 }
