@@ -1,4 +1,3 @@
-// tests/auth/session.spec.ts
 import { test, expect } from "../../fixtures/pages";
 import { user } from "../../test-data/users";
 
