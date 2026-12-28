@@ -1,5 +1,6 @@
 import "dotenv/config"; // load variables from .env into process.env
 import { defineConfig, devices } from "@playwright/test";
+import { AUTH_FILE } from "./test-data/auth";
 
 export default defineConfig({
   testDir: "./tests",
@@ -19,9 +20,19 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+    // 1. Runs first: signs in via API and saves the session to AUTH_FILE
+    {
+      name: "setup",
+      testMatch: /.*\.setup\.ts/,
+    },
+    // 2. Real tests: start already signed in
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: {
+        ...devices["Desktop Chrome"],
+        storageState: AUTH_FILE,
+      },
+      dependencies: ["setup"],
     },
   ],
 });

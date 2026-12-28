@@ -1,5 +1,8 @@
-import { test, expect } from "../fixtures/pages";
-import { user } from "../test-data/users";
+import { test, expect } from "../../fixtures/pages";
+import { user } from "../../test-data/users";
+
+// Login tests must start signed out
+test.use({ storageState: { cookies: [], origins: [] } });
 
 test.describe("Login", () => {
   test.beforeEach(async ({ loginPage }) => {
