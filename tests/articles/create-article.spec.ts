@@ -61,6 +61,7 @@ test.describe("Article", () => {
     articlePage,
     editorPage,
     articlesApi,
+    articleCleanup,
   }) => {
     const newTitle = `Updated title ${Date.now()}`;
 
@@ -71,6 +72,7 @@ test.describe("Article", () => {
 
     // UI shows the new body
     const newSlug = await editorPage.getSlugFromUrl();
+    articleCleanup.push(newSlug);
     await expect(articlePage.title).toHaveText(newTitle);
 
     // API confirms it was saved
