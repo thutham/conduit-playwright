@@ -43,4 +43,11 @@ export class EditorPage extends BasePage {
     await this.page.waitForURL(/\/article\//);
     return this.page.url().split("/article/")[1];
   }
+  async update(changes: Partial<ArticleInput>): Promise<void> {
+    if (changes.title !== undefined) await this.titleInput.fill(changes.title);
+    if (changes.description !== undefined)
+      await this.descriptionInput.fill(changes.description);
+    if (changes.body !== undefined) await this.bodyInput.fill(changes.body);
+    await this.publishBtn.click();
+  }
 }

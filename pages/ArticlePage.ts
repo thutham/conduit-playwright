@@ -21,4 +21,19 @@ export class ArticlePage extends BasePage {
   get authorLink(): Locator {
     return this.page.locator(".article-meta .author").first();
   }
+  get editLink(): Locator {
+    return this.page.getByRole("link", { name: "Edit Article" }).first();
+  }
+  get deleteBtn(): Locator {
+    return this.page.getByRole("button", { name: "Delete Article" }).first();
+  }
+  async openArticle(slug: string): Promise<void> {
+    await this.page.goto(`/article/${slug}`);
+  }
+  async edit(): Promise<void> {
+    await this.editLink.click();
+  }
+  async delete(): Promise<void> {
+    await this.deleteBtn.click();
+  }
 }
