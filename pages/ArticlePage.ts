@@ -38,6 +38,9 @@ export class ArticlePage extends BasePage {
   get commentList(): Locator {
     return this.page.locator(".card-text");
   }
+  get errorMessages(): Locator {
+    return this.page.locator(".error-messages");
+  }
   // article actions
   async openArticle(slug: string): Promise<void> {
     await this.page.goto(`/article/${slug}`);

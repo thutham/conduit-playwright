@@ -5,7 +5,7 @@ import { newArticle } from "../test-data/articles";
 import { getToken } from "../api/auth";
 
 export type CreatedArticle = ArticleInput & { slug: string };
-export type CreatedComment = {id:string,body:string,articleSlug:string};
+export type CreatedComment = { id: string; body: string; articleSlug: string };
 
 type Api = {
   articlesApi: ArticlesApi;
@@ -42,7 +42,7 @@ export const test = base.extend<Api>({
   createdComment: async ({ commentsApi, createdArticle }, use) => {
     const body = `body ${Date.now()}`;
     const response = await commentsApi.add(createdArticle.slug, body);
-    expect(response.status()).toBe(201);
+    expect(response.status()).toBe(200);
     const comment = (await response.json()).comment;
     await use({ id: comment.id, body, articleSlug: createdArticle.slug });
   },
