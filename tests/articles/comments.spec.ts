@@ -55,7 +55,6 @@ test.describe("Comments", () => {
   test("should show error when body is empty", async ({
     articlePage,
     createdArticle,
-    commentsApi,
   }) => {
     const body = "";
     const slug = createdArticle.slug;
