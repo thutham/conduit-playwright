@@ -6,6 +6,7 @@ export class ArticlePage extends BasePage {
     super(page, "/article");
   }
 
+  // article getter
   get title(): Locator {
     return this.page.locator("h1");
   }
@@ -27,6 +28,20 @@ export class ArticlePage extends BasePage {
   get deleteBtn(): Locator {
     return this.page.getByRole("button", { name: "Delete Article" }).first();
   }
+  // comment getter
+  get commentInput(): Locator {
+    return this.page.getByPlaceholder("Write a comment...");
+  }
+  get postCommentBtn(): Locator {
+    return this.page.getByRole("button", { name: "Post Comment" });
+  }
+  get commentList(): Locator {
+    return this.page.locator(".card-text");
+  }
+  get errorMessages(): Locator {
+    return this.page.locator(".error-messages");
+  }
+  // article actions
   async openArticle(slug: string): Promise<void> {
     await this.page.goto(`/article/${slug}`);
   }
@@ -35,5 +50,17 @@ export class ArticlePage extends BasePage {
   }
   async delete(): Promise<void> {
     await this.deleteBtn.click();
+  }
+  // comment
+  async addComment(body: string): Promise<void> {
+    await this.commentInput.fill(body);
+    await this.postCommentBtn.click();
+  }
+  async deleteComment(body: string): Promise<void> {
+    await this.page
+      .locator(".card")
+      .filter({ hasText: body })
+      .locator(".ion-trash-a")
+      .click();
   }
 }
