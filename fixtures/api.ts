@@ -5,7 +5,7 @@ import { newArticle } from "../test-data/articles";
 import { getToken } from "../api/auth";
 
 export type CreatedArticle = ArticleInput & { slug: string };
-export type CreatedComment = { id: string; body: string; articleSlug: string };
+export type CreatedComment = { id: number; body: string; articleSlug: string };
 
 type Api = {
   articlesApi: ArticlesApi;

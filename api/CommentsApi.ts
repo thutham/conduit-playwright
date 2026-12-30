@@ -21,7 +21,7 @@ export class CommentsApi {
       headers: this.authHeader,
     });
   }
-  async delete(slug: string, id: string): Promise<APIResponse> {
+  async delete(slug: string, id: number): Promise<APIResponse> {
     return this.request.delete(`${API_URL}/articles/${slug}/comments/${id}`, {
       headers: this.authHeader,
     });
